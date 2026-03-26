@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>🐣 VanBerto's — Missão Páscoa</title>
+  <link rel="stylesheet" href="pascoa_final.css" />
+</head>
+<body>
+
+  <!-- MODAL INICIAL -->
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <h1>🤖 VanBerto's — Missão Páscoa</h1>
+      <p class="sub"><strong>Professora:</strong> Vanda Várzea</p>
+      <p class="sub">Sequência de VanBerto's e a Missão Internet Segura</p>
+      <p class="desc">
+        O VanBerto's está na floresta da Primavera!<br>
+        Apanha ovos de Páscoa, flores e cestas coloridas.<br>
+        Evita os perigos disfarçados e abre a porta respondendo sobre a Páscoa!
+      </p>
+      <div class="name-row">
+        <label for="playerName">O teu nome:</label>
+        <input type="text" id="playerName" maxlength="20" placeholder="Escreve o teu nome…" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button id="btnStart" class="btn primary">▶ Começar 🐣</button>
+        <button id="btnHow"   class="btn">Como jogar ❓</button>
+        <button id="btnMute"  class="btn">🔊 Som: ON</button>
+      </div>
+      <p class="tiny">
+        PC: ← → para andar · ↑ / Espaço para saltar<br>
+        Tablet/telemóvel: toca nos lados para andar · toque rápido para saltar · tecla H = alto contraste
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL COMO JOGAR -->
+  <div id="howOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🌸 Como jogar</h2>
+      <ul class="list">
+        <li>🥚 <strong>Ovo azul / amarelo / rosa</strong> — apanha para ganhar <strong>+10 pontos</strong></li>
+        <li>✨ <strong>Ovo Dourado</strong> — Super modo! O VanBerto's fica <strong>maior e protegido</strong> — se um monstrinho tocar, não perdes vida!</li>
+        <li>❤️ <strong>Coração rosa</strong> — dá <strong>+1 vida extra</strong> (aparece em níveis especiais)</li>
+        <li>🌸 <strong>Flor</strong> — apanha para ganhar <strong>+10 pontos</strong></li>
+        <li>🧺 <strong>Cesta</strong> — apanha para ganhar <strong>+10 pontos</strong></li>
+        <li>🚪 <strong>Porta</strong> — chega aqui e responde à pergunta para <strong>avançar de nível</strong></li>
+        <li>👾 <strong>Monstrinhos</strong> — <em>evita a todo o custo!</em> Cada toque tira uma vida. Sem vidas = Fim de Jogo!</li>
+        <li>⭐ <strong>Nível perfeito</strong> — completa um nível sem perder vidas e ganhas <strong>+50 pontos bónus!</strong></li>
+      </ul>
+      <button id="btnCloseHow" class="btn primary">OK, vamos lá!</button>
+    </div>
+  </div>
+
+  <!-- MODAL PERGUNTA -->
+  <div id="quizOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🥚 Pergunta da Páscoa ❓</h2>
+      <p id="quizQuestion" class="q"></p>
+      <div id="quizAnswers" class="answers"></div>
+      <p id="quizFeedback" class="feedback"></p>
+      <p id="quizExplanation" class="explanation hidden"></p>
+      <button id="btnCloseQuiz" class="btn hidden">Continuar</button>
+    </div>
+  </div>
+
+  <!-- MODAL GAME OVER -->
+  <div id="gameOverOverlay" class="overlay hidden go-overlay">
+    <div class="card game-over-card">
+      <div class="go-emoji">🥚💔</div>
+      <h1 class="go-title">Fim de Jogo!</h1>
+      <p class="go-sub">O VanBerto's ficou sem vidas… Tenta outra vez!</p>
+
+      <div class="go-stats">
+        <p id="gameOverScore"  class="go-stat">⭐ Pontuação: —</p>
+        <p id="gameOverLevel"  class="go-stat">📍 Nível: —</p>
+        <p id="gameOverMedal"  class="go-medal">🥉 —</p>
+      </div>
+
+      <div class="go-legend">
+        <p class="go-legend-title">🎮 O que apanhar da próxima vez:</p>
+        <div class="go-legend-grid">
+          <span>🥚</span><span><strong>Ovo azul / amarelo / rosa</strong> — +10 pontos cada</span>
+          <span>✨</span><span><strong>Ovo Dourado</strong> — Super modo! Ficas <em>maior e protegido</em> por alguns segundos</span>
+          <span>❤️</span><span><strong>Coração rosa</strong> — Ganha +1 vida extra (aparece em níveis especiais)</span>
+          <span>🌸</span><span><strong>Flor</strong> — +10 pontos</span>
+          <span>🧺</span><span><strong>Cesta</strong> — +10 pontos</span>
+          <span>🚪</span><span><strong>Porta</strong> — Chega aqui e responde à pergunta para avançar de nível</span>
+          <span>👾</span><span><strong>Monstrinhos</strong> — Evita! Cada toque tira uma vida</span>
+        </div>
+      </div>
+
+      <div class="row go-btns">
+        <button id="btnGameOverRetry" class="btn primary go-btn-retry">🔁 Tentar de novo</button>
+        <button id="btnGameOverMenu"  class="btn go-btn-menu">🏠 Menu principal</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="teacherControls">
+    <button id="btnPause"        class="btn">⏸ Pausa</button>
+    <button id="btnRestartLevel" class="btn">🔄 Nível</button>
+    <button id="btnRestartGame"  class="btn">🔁 Recomeçar</button>
+    <button id="btnPresent"      class="btn">📽️ Apresentação</button>
+  </div>
+
+  <!-- MODAL HISTÓRIA (entre níveis) -->
+  <div id="historyOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🌷 Sabias que…? ❓</h2>
+      <p class="sub"><strong>Tradições da Páscoa e da Primavera</strong></p>
+      <p id="historyText" class="desc"></p>
+      <div class="row">
+        <button id="btnHistory" class="btn primary">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGENDA -->
+  <div id="legend" aria-label="Legenda de ícones">
+    <div class="leg-row">
+      <span class="leg-item" title="+10 pontos">🥚 <small>ovo <em>+10pts</em></small></span>
+      <span class="leg-item" title="+10 pontos">🌸 <small>flor <em>+10pts</em></small></span>
+      <span class="leg-item" title="+10 pontos">🧺 <small>cesta <em>+10pts</em></small></span>
+      <span class="leg-item leg-special" title="Super modo — ficas maior e protegido!">✨ <small>ovo dourado = <strong>proteção</strong></small></span>
+    </div>
+    <div class="leg-row">
+      <span class="leg-item leg-special" title="Vida extra!">❤️ <small>ovo rosa = <strong>+1 vida</strong></small></span>
+      <span class="leg-item" title="Chega aqui para avançar de nível">🚪 <small>porta = <strong>avançar</strong></small></span>
+      <span class="leg-item leg-danger" title="Perdes uma vida se tocares!">👾 <small>monstrinho = <strong>perigo!</strong></small></span>
+    </div>
+  </div>
+
+  <div id="game"></div>
+
+  <!-- BOTÕES TOUCH MOBILE -->
+  <div id="touchControls">
+    <button id="btnLeft"  class="touch-btn" aria-label="Mover para a esquerda">◀</button>
+    <button id="btnJump"  class="touch-btn touch-jump" aria-label="Saltar">▲</button>
+    <button id="btnRight" class="touch-btn" aria-label="Mover para a direita">▶</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <script src="pascoa_final.js"></script>
+</body>
+</html>
